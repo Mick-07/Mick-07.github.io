@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIGONOVA | เกมตรีโกณมิติ ม.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#10152d;--paper:#f7f5ff;--purple:#7258ff;--pink:#ff4da1;--cyan:#1cd5e9;--lime:#c9f35b;--muted:#a8adca;--card:rgba(29,34,67,.78)}
+    *{box-sizing:border-box} body{margin:0;color:white;font-family:Kanit,sans-serif;background:#0d1024;min-height:100vh;overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(35px);opacity:.55}body:before{width:370px;height:370px;background:#5133ce;top:-130px;left:-120px}body:after{width:440px;height:440px;background:#e72d91;bottom:-250px;right:-120px}
+    .shell{max-width:1180px;margin:auto;padding:22px 24px 64px}.nav{display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{font:700 21px 'Space Grotesk';letter-spacing:1px}.brand i{font-style:normal;color:var(--lime)}.tag{font-size:13px;color:#d6d8ee;background:#202648;border:1px solid #3c4371;padding:7px 14px;border-radius:30px}
+    .hero{display:grid;grid-template-columns:1.35fr .8fr;gap:34px;align-items:center;padding:64px 0 44px}.eyebrow{color:var(--lime);letter-spacing:2px;font:600 12px 'Space Grotesk';text-transform:uppercase}.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;margin:13px 0 17px;letter-spacing:-2px}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{font-size:17px;color:#c5c9e5;max-width:600px;margin:0 0 27px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{cursor:pointer;border:0;border-radius:13px;padding:13px 20px;color:#11162e;font:600 15px Kanit;background:var(--lime);transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #c9f35b44}.btn.ghost{color:white;background:#252b50;border:1px solid #444c79}.orbit{height:300px;position:relative;display:grid;place-items:center}.circle{width:240px;height:240px;border:1px solid #6c72aa;border-radius:50%;position:absolute}.circle:before,.circle:after{content:"";position:absolute;background:#646b9a}.circle:before{width:1px;height:100%;left:50%}.circle:after{height:1px;width:100%;top:50%}.tri{width:0;height:0;border-left:80px solid transparent;border-right:80px solid transparent;border-bottom:155px solid #7258ff99;transform:rotate(22deg);filter:drop-shadow(0 0 18px #8d6cff)}.orbit b{position:absolute;font:700 28px 'Space Grotesk';color:var(--lime);top:23px}.orbit small{position:absolute;right:14px;bottom:35px;color:var(--cyan);font-size:18px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat{background:var(--card);border:1px solid #373d68;border-radius:16px;padding:14px 18px}.stat span{display:block;color:#aeb4d4;font-size:13px}.stat strong{font:700 25px 'Space Grotesk';color:var(--lime)}
+    .game{display:grid;grid-template-columns:1.45fr .7fr;gap:20px}.panel{background:var(--card);backdrop-filter:blur(10px);border:1px solid #383f6e;border-radius:23px;padding:28px}.quiz-head{display:flex;align-items:center;justify-content:space-between}.badge{background:#7158ff2e;color:#c4b9ff;border:1px solid #876fff;padding:5px 11px;border-radius:20px;font-size:13px}.question{font-size:25px;line-height:1.45;margin:25px 0 19px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{color:#f3f3ff;text-align:left;background:#262c51;border:1px solid #444c7c;border-radius:13px;padding:14px;font:400 16px Kanit;cursor:pointer;transition:.18s}.answer:hover{border-color:var(--cyan);background:#2d3962}.answer.correct{border-color:var(--lime);background:#51701c}.answer.wrong{border-color:#ff6a8f;background:#743249}.feedback{min-height:28px;margin:18px 0 0;color:#cbd0e9;font-size:14px}.next{display:none;background:var(--cyan);margin-top:4px}.progress{height:7px;background:#30375f;border-radius:99px;margin:20px 0 0;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:.4s}
+    .side h2{font-size:19px;margin:0 0 12px}.formula-preview{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto;padding-right:4px}.formula-mini{border-left:3px solid var(--pink);background:#22284a;padding:8px 11px;border-radius:0 8px 8px 0;font-size:13px;color:#e7e8fa}.formula-mini b{display:block;color:var(--lime);font-weight:500}.side .btn{margin-top:16px;width:100%;background:#f1efff}
+    .library{margin-top:26px}.library-title{display:flex;justify-content:space-between;align-items:end}.library h2{margin:0;font-size:27px}.library p{margin:0;color:#b5b9d6}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.filter{border:1px solid #41496f;color:#d9dcf1;background:#20264a;border-radius:20px;padding:5px 12px;font:400 12px Kanit;cursor:pointer}.filter.active{background:var(--pink);border-color:var(--pink);color:white}.formula-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.formula{background:#f4f2ff;color:#161a35;border-radius:13px;padding:12px 14px;min-height:83px}.formula .num{font:600 11px 'Space Grotesk';color:#7057e6}.formula .group{float:right;color:#a04b78;font-size:11px}.formula .math{clear:both;padding-top:8px;font-size:16px;line-height:1.25}.footer{text-align:center;color:#989dbc;font-size:13px;padding-top:34px}
+    .unit-section{margin-top:26px;display:grid;grid-template-columns:1fr .85fr;gap:20px}.unit-head{display:flex;justify-content:space-between;align-items:center}.unit-head h2{margin:0;font-size:24px}.unit-copy{color:#b7bbd9;margin:8px 0 14px}.circle-wrap{display:grid;place-items:center;min-height:330px;background:radial-gradient(circle at 50% 50%,#2c3866 0 2%,#171c3b 3% 100%);border-radius:18px}.unit-svg{width:min(100%,340px);height:auto;overflow:visible}.axis{stroke:#737ca9;stroke-width:1}.unit-ring{stroke:#a79bff;stroke-width:2;fill:#7258ff1a}.radius-line{stroke:var(--lime);stroke-width:3}.projection{stroke:#1cd5e9;stroke-width:1.7;stroke-dasharray:4 4}.unit-dot{fill:var(--pink);stroke:white;stroke-width:2}.svg-label{fill:#ced2ec;font:12px Kanit}.angle-label{fill:var(--lime);font:600 15px 'Space Grotesk'}.unit-controls{display:flex;flex-direction:column;justify-content:center;gap:16px}.angle-readout{font:700 38px 'Space Grotesk';color:var(--lime)}.slider{width:100%;accent-color:var(--pink)}.value-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.value-card{padding:12px 8px;background:#262c51;border:1px solid #424b7c;border-radius:12px;text-align:center}.value-card span{display:block;font-size:12px;color:#b4b9d8}.value-card b{font:600 16px 'Space Grotesk';color:var(--cyan)}.hint{font-size:13px;color:#aeb4d4;margin:0}
+    @media(max-width:760px){.hero,.game,.unit-section{grid-template-columns:1fr}.hero{padding:42px 0 25px}.orbit{display:none}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat strong{font-size:20px}.panel{padding:20px}.answers,.formula-grid{grid-template-columns:1fr}.question{font-size:21px}.tag{display:none}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <nav class="nav"><div class="brand">TRIGO<i>NOVA</i></div><div class="tag">คณิตศาสตร์เพิ่มเติม ม.5 • ภาคเรียนที่ 1</div></nav>
+  <section class="hero"><div><div class="eyebrow">Learn • Play • Remember</div><h1>พิชิตโลก<br><em>ตรีโกณมิติ</em></h1><p>ฝึกใช้ฟังก์ชันตรีโกณมิติและสูตรสำคัญ 41 สูตร ผ่านเกมตอบคำถามที่เข้าใจง่าย สะสมคะแนน แล้วเก่งขึ้นทีละด่าน</p><div class="actions"><button class="btn" onclick="document.querySelector('.game').scrollIntoView({behavior:'smooth'})">เริ่มภารกิจ ⚡</button><button class="btn ghost" onclick="document.querySelector('.library').scrollIntoView({behavior:'smooth'})">ดูคลัง 41 สูตร</button></div></div><div class="orbit"><div class="circle"></div><div class="tri"></div><b>sin θ</b><small>cos²θ + sin²θ = 1</small></div></section>
+  <section class="stats"><div class="stat"><span>คะแนนสะสม</span><strong id="score">0</strong></div><div class="stat"><span>ตอบถูก</span><strong id="correct">0 / 0</strong></div><div class="stat"><span>สูตรที่เรียนแล้ว</span><strong id="learned">0 / 41</strong></div></section>
+  <section class="game"><article class="panel"><div class="quiz-head"><span class="badge" id="level">ด่าน 1 • อัตลักษณ์</span><span id="round">โจทย์ 1 / 10</span></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">เลือกคำตอบที่ถูกต้องที่สุด</div><button class="btn next" id="next" onclick="nextQuestion()">ข้อต่อไป →</button><div class="progress"><i id="bar"></i></div></article><aside class="panel side"><h2>สูตรที่เกี่ยวข้อง</h2><div class="formula-preview" id="related"></div><button class="btn" onclick="showAllFormulas()">เปิดคลังสูตรทั้งหมด</button></aside></section>
+  <section class="unit-section"><article class="panel"><div class="unit-head"><h2>วงกลมหนึ่งหน่วย</h2><span class="badge">Interactive</span></div><p class="unit-copy">เลื่อนมุมเพื่อสังเกตพิกัดจุดบนวงกลมและค่าฟังก์ชันตรีโกณมิติ</p><div class="circle-wrap"><svg class="unit-svg" viewBox="0 0 360 360" aria-label="วงกลมหนึ่งหน่วย"><line class="axis" x1="25" y1="180" x2="335" y2="180"/><line class="axis" x1="180" y1="25" x2="180" y2="335"/><circle class="unit-ring" cx="180" cy="180" r="125"/><line class="projection" id="xProjection" x1="180" y1="180" x2="305" y2="180"/><line class="projection" id="yProjection" x1="305" y1="180" x2="305" y2="180"/><line class="radius-line" id="radiusLine" x1="180" y1="180" x2="305" y2="180"/><circle class="unit-dot" id="unitDot" cx="305" cy="180" r="7"/><text class="svg-label" x="326" y="174">x</text><text class="svg-label" x="186" y="37">y</text><text class="angle-label" id="angleSvg" x="195" y="165">0°</text></svg></div></article><aside class="panel unit-controls"><div><span class="badge">มุม θ</span><div class="angle-readout" id="angleReadout">0°</div><input class="slider" id="angleSlider" type="range" min="0" max="360" value="0" oninput="updateUnitCircle(this.value)"></div><div class="value-cards"><div class="value-card"><span>cos θ (x)</span><b id="cosValue">1</b></div><div class="value-card"><span>sin θ (y)</span><b id="sinValue">0</b></div><div class="value-card"><span>tan θ</span><b id="tanValue">0</b></div></div><p class="hint">พิกัดของจุดคือ (cos θ, sin θ) • ลากแถบเพื่อหมุนวงกลม</p></aside></section>
+  <section class="library" id="library"><div class="library-title"><div><h2>คลังสูตร 41 สูตร</h2><p>แตะหมวดเพื่อทบทวนอย่างเป็นระบบ</p></div><div class="badge">41 สูตร</div></div><div class="filters" id="filters"></div><div class="formula-grid" id="formulaGrid"></div></section>
+  <div class="footer">TRIGONOVA • สร้างเพื่อการเรียนรู้คณิตศาสตร์ ม.5 เทอม 1</div>
+</main>
+<script>
+const formulas = [
+['บวก–ลบมุม','sin(A + B) = sin A cos B + cos A sin B'],['บวก–ลบมุม','sin(A − B) = sin A cos B − cos A sin B'],['บวก–ลบมุม','cos(A + B) = cos A cos B − sin A sin B'],['บวก–ลบมุม','cos(A − B) = cos A cos B + sin A sin B'],['บวก–ลบมุม','tan(A + B) = (tan A + tan B)/(1 − tan A tan B)'],['บวก–ลบมุม','tan(A − B) = (tan A − tan B)/(1 + tan A tan B)'],['บวก–ลบมุม','cot(A + B) = (cot A cot B − 1)/(cot B + cot A)'],['บวก–ลบมุม','cot(A − B) = (cot A cot B + 1)/(cot B − cot A)'],
+['มุมสองเท่า','sin 2A = 2 sin A cos A'],['มุมสองเท่า','sin 2A = 2 tan A/(1 + tan²A)'],['มุมสองเท่า','cos 2A = cos²A − sin²A'],['มุมสองเท่า','cos 2A = 2cos²A − 1'],['มุมสองเท่า','cos 2A = 1 − 2sin²A'],['มุมสองเท่า','cos 2A = (1 − tan²A)/(1 + tan²A)'],['มุมสองเท่า','tan 2A = 2tan A/(1 − tan²A)'],['มุมสองเท่า','cot 2A = (1 − cot²A)/(2cot A)'],
+['กำลังสอง','cos²A = (1 + cos 2A)/2'],['กำลังสอง','sin²A = (1 − cos 2A)/2'],['กำลังสอง','tan²A = (1 − cos 2A)/(1 + cos 2A)'],
+['มุมสามเท่า','sin 3A = 3sin A − 4sin³A'],['มุมสามเท่า','cos 3A = 4cos³A − 3cos A'],['มุมสามเท่า','tan 3A = (3tan A − tan³A)/(1 − 3tan²A)'],['มุมสามเท่า','cot 3A = (cot³A − 3cot A)/(3cot²A − 1)'],
+['มุมครึ่ง','sin(A/2) = ±√((1 − cos A)/2)'],['มุมครึ่ง','cos(A/2) = ±√((1 + cos A)/2)'],['มุมครึ่ง','tan(A/2) = ±√((1 − cos A)/(1 + cos A))'],['มุมครึ่ง','tan(A/2) = (1 − cos A)/sin A'],['มุมครึ่ง','tan(A/2) = sin A/(1 + cos A)'],
+['แปลงมุม','sin A = 2sin(A/2)cos(A/2)'],['แปลงมุม','cos A = cos²(A/2) − sin²(A/2) = 2cos²(A/2) − 1 = 1 − 2sin²(A/2)'],
+['ผลคูณเป็นผลบวก','2sin A cos B = sin(A+B) + sin(A−B)'],['ผลคูณเป็นผลบวก','2cos A sin B = sin(A+B) − sin(A−B)'],['ผลคูณเป็นผลบวก','2cos A cos B = cos(A+B) + cos(A−B)'],['ผลคูณเป็นผลบวก','2sin A sin B = cos(A−B) − cos(A+B)'],
+['ผลบวกเป็นผลคูณ','sin A + sin B = 2sin((A+B)/2)cos((A−B)/2)'],['ผลบวกเป็นผลคูณ','sin A − sin B = 2cos((A+B)/2)sin((A−B)/2)'],['ผลบวกเป็นผลคูณ','cos A + cos B = 2cos((A+B)/2)cos((A−B)/2)'],['ผลบวกเป็นผลคูณ','cos A − cos B = −2sin((A+B)/2)sin((A−B)/2)'],
+['อัตลักษณ์','sin²A + cos²A = 1'],['อัตลักษณ์','tan²A + 1 = sec²A'],['อัตลักษณ์','1 + cot²A = csc²A']
+];
+const starterQuestions=[
+ {g:'อัตลักษณ์',q:'ถ้า sin θ = 3/5 และ θ เป็นมุมแหลม แล้ว cos θ มีค่าเท่าใด?',a:['4/5','3/4','5/4','−4/5'],c:0,f:[38]},
+ {g:'สูตรบวกมุม',q:'sin(A + B) มีค่าเท่ากับข้อใด?',a:['sin A cos B + cos A sin B','sin A sin B + cos A cos B','cos A cos B − sin A sin B','sin A + sin B'],c:0,f:[0]},
+ {g:'สูตรลบมุม',q:'cos(A − B) มีค่าเท่ากับข้อใด?',a:['cos A cos B + sin A sin B','cos A cos B − sin A sin B','sin A cos B − cos A sin B','cos(A+B)'],c:0,f:[3]},
+ {g:'สูตรสองเท่า',q:'สูตรใดเท่ากับ cos 2A ?',a:['1 − 2sin²A','2sin A cos A','2tan A/(1−tan²A)','1 + tan²A'],c:0,f:[10,11,12,13]},
+ {g:'สูตรบวกมุม',q:'tan(A + B) มีค่าเท่ากับข้อใด?',a:['(tan A + tan B)/(1 − tan A tan B)','(tan A − tan B)/(1 + tan A tan B)','2tan A/(1−tan²A)','tan A + tan B'],c:0,f:[4]},
+ {g:'อัตลักษณ์',q:'sec²θ − tan²θ มีค่าเท่ากับเท่าใด?',a:['1','0','sin²θ','cos²θ'],c:0,f:[39]},
+ {g:'ครึ่งมุม',q:'cos(A/2) เท่ากับข้อใด?',a:['±√((1 + cos A)/2)','±√((1 − cos A)/2)','(1 + cos A)/2','sin A/(1 + cos A)'],c:0,f:[24]},
+ {g:'ผลคูณเป็นผลบวก',q:'2sin A cos B เท่ากับข้อใด?',a:['sin(A+B) + sin(A−B)','cos(A+B)+cos(A−B)','sin A + cos B','sin(A+B)−sin(A−B)'],c:0,f:[30]},
+ {g:'มุมสามเท่า',q:'sin 3A มีค่าเท่ากับข้อใด?',a:['3sin A − 4sin³A','2sin A cos A','sin²A + cos²A','3cos A − 4cos³A'],c:0,f:[19]},
+ {g:'ผลบวกเป็นผลคูณ',q:'cos A + cos B เท่ากับข้อใด?',a:['2cos((A+B)/2)cos((A−B)/2)','2sin((A+B)/2)sin((A−B)/2)','cos(A+B)','sin(A+B)+sin(A−B)'],c:0,f:[36]}
+];
+const applicationQuestions=[
+ {g:'โจทย์ประยุกต์',d:'ง่าย',q:'กำหนดให้ sin A = 3/5 และ cos A = 4/5 แล้ว sin 2A มีค่าเท่าใด?',a:['24/25','7/25','12/25','1'],c:0,f:[8]},
+ {g:'โจทย์ประยุกต์',d:'ง่าย',q:'กำหนด cos A = 3/5 แล้ว sin²A มีค่าเท่าใด?',a:['16/25','9/25','3/5','4/5'],c:0,f:[38]},
+ {g:'โจทย์ประยุกต์',d:'กลาง',q:'ถ้า tan A = 1/2 และ tan B = 1/3 แล้ว tan(A+B) มีค่าเท่าใด?',a:['1','5/6','1/6','6/5'],c:0,f:[4]},
+ {g:'โจทย์ประยุกต์',d:'กลาง',q:'ถ้า tan A = 1/3 แล้ว tan 2A มีค่าเท่าใด?',a:['3/4','2/3','1/4','3/2'],c:0,f:[14]},
+ {g:'โจทย์ประยุกต์',d:'กลาง',q:'ถ้า cos 2A = 3/5 แล้ว cos²A มีค่าเท่าใด?',a:['4/5','1/5','3/5','2/5'],c:0,f:[16]},
+ {g:'โจทย์ประยุกต์',d:'กลาง',q:'ค่า sin 75° สามารถเขียนโดยสูตรใดได้ถูกต้อง?',a:['sin45°cos30° + cos45°sin30°','sin45°cos30° − cos45°sin30°','cos45°cos30° − sin45°sin30°','tan45° + tan30°'],c:0,f:[0]},
+ {g:'โจทย์ประยุกต์',d:'ยาก',q:'กำหนด sin A = 1/2 แล้ว sin 3A มีค่าเท่าใด?',a:['1','1/2','−1','3/2'],c:0,f:[19]},
+ {g:'โจทย์ประยุกต์',d:'ยาก',q:'ถ้า cos A = 0 แล้ว tan²A + 1 มีค่าเท่ากับข้อใด?',a:['sec²A','csc²A','sin²A','0'],c:0,f:[39]},
+ {g:'โจทย์ประยุกต์',d:'ยาก',q:'2sin 40° cos 20° มีค่าเท่ากับข้อใด?',a:['sin60° + sin20°','sin60° − sin20°','cos60° + cos20°','2sin60°'],c:0,f:[30]},
+ {g:'โจทย์ประยุกต์',d:'ยาก',q:'sin 80° − sin 20° เขียนเป็นผลคูณได้อย่างไร?',a:['2cos50°sin30°','2sin50°cos30°','2cos30°sin50°','2sin30°cos50°'],c:0,f:[35]}
+];
+let questions=[],index=0,score=0,right=0,answered=false,seen=new Set(),displayAnswers=[];
+const shuffle=list=>[...list].sort(()=>Math.random()-.5);
+function newRound(){questions=shuffle([...starterQuestions,...applicationQuestions]).slice(0,10);index=0;}
+const $=s=>document.querySelector(s);
+function renderLibrary(group='ทั้งหมด'){const list=group==='ทั้งหมด'?formulas:formulas.filter(x=>x[0]===group);$('#formulaGrid').innerHTML=list.map(f=>`<div class="formula"><span class="num">สูตร ${formulas.indexOf(f)+1}</span><span class="group">${f[0]}</span><div class="math">${f[1]}</div></div>`).join('')}
+function setupFilters(){let groups=['ทั้งหมด',...new Set(formulas.map(x=>x[0]))];$('#filters').innerHTML=groups.map((g,i)=>`<button class="filter ${!i?'active':''}" data-g="${g}">${g}</button>`).join('');document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderLibrary(b.dataset.g)})}
+function renderQuestion(){let x=questions[index];answered=false;$('#level').textContent='ด่าน '+(index+1)+' • '+x.g;$('#round').textContent=`โจทย์ ${index+1} / ${questions.length}`;$('#question').textContent=x.q;$('#answers').innerHTML=x.a.map((a,i)=>`<button class="answer" onclick="answer(${i})"><b>${'ABCD'[i]}.</b> ${a}</button>`).join('');$('#feedback').textContent='เลือกคำตอบที่ถูกต้องที่สุด';$('#next').style.display='none';$('#bar').style.width=(index/questions.length*100)+'%';$('#related').innerHTML=x.f.map(i=>`<div class="formula-mini"><b>สูตร ${i+1}</b>${formulas[i][1]}</div>`).join('')}
+function answer(choice){if(answered)return;answered=true;let x=questions[index],buttons=document.querySelectorAll('.answer'),ok=choice===x.c;buttons[x.c].classList.add('correct');if(!ok)buttons[choice].classList.add('wrong');if(ok){score+=10;right++;x.f.forEach(n=>seen.add(n));$('#feedback').textContent='ถูกต้อง! +10 คะแนน เยี่ยมมาก 🎉'}else $('#feedback').textContent='ยังไม่ถูก ลองจำสูตรด้านขวาไว้นะ';$('#score').textContent=score;$('#correct').textContent=`${right} / ${index+1}`;$('#learned').textContent=`${seen.size} / 41`;$('#next').style.display='inline-block';$('#bar').style.width=((index+1)/questions.length*100)+'%'}
+function nextQuestion(){index++;if(index>=questions.length){index=0;$('#feedback').textContent=`จบด่านแล้ว! คุณได้ ${score} คะแนน เริ่มรอบใหม่ได้เลย`;};renderQuestion()}
+function showAllFormulas(){document.querySelector('.library').scrollIntoView({behavior:'smooth'});document.querySelector('[data-g="ทั้งหมด"]').click()}
+function renderQuestion(){
+  const x=questions[index], tiers=['ง่าย','กลาง','ยาก'];
+  x.d=x.d||tiers[Math.floor(Math.random()*tiers.length)]; answered=false;
+  const points=x.d==='ง่าย'?10:(x.d==='กลาง'?15:20);
+  $('#level').textContent=`ด่าน ${index+1} • ${x.g} • ระดับ${x.d}`;
+  $('#round').textContent=`โจทย์ ${index+1} / ${questions.length} • ${points} คะแนน`;
+  $('#question').textContent=x.q;
+  displayAnswers=shuffle(x.a.map((value,i)=>({value,correct:i===x.c})));
+  $('#answers').innerHTML=displayAnswers.map((item,i)=>`<button class="answer" onclick="answer(${i})"><b>${'ABCD'[i]}.</b> ${item.value}</button>`).join('');
+  $('#feedback').textContent='คำตอบ A–D ถูกสลับใหม่ทุกข้อ';$('#next').style.display='none';
+  $('#bar').style.width=(index/questions.length*100)+'%';
+  $('#related').innerHTML=x.f.map(i=>`<div class="formula-mini"><b>สูตร ${i+1}</b>${formulas[i][1]}</div>`).join('');
+}
+function answer(choice){
+  if(answered)return; answered=true;
+  const x=questions[index], buttons=document.querySelectorAll('.answer'), correctIndex=displayAnswers.findIndex(item=>item.correct), ok=displayAnswers[choice].correct;
+  buttons[correctIndex].classList.add('correct'); if(!ok)buttons[choice].classList.add('wrong');
+  const points=x.d==='ง่าย'?10:(x.d==='กลาง'?15:20);
+  if(ok){score+=points;right++;x.f.forEach(n=>seen.add(n));$('#feedback').textContent=`ถูกต้อง! +${points} คะแนน 🎉`}
+  else $('#feedback').textContent='ยังไม่ถูก ลองทบทวนสูตรที่เกี่ยวข้องด้านขวา';
+  $('#score').textContent=score;$('#correct').textContent=`${right} / ${index+1}`;$('#learned').textContent=`${seen.size} / 41`;
+  $('#next').style.display='inline-block';$('#bar').style.width=((index+1)/questions.length*100)+'%';
+}
+function nextQuestion(){
+  index++; if(index>=questions.length){newRound();$('#feedback').textContent='จบรอบแล้ว! ระบบสุ่มชุดโจทย์ใหม่ให้คุณ';}
+  renderQuestion();
+}
+function tidy(value){return Math.abs(value)<0.00001?'0':(Math.abs(value-1)<0.00001?'1':(Math.abs(value+1)<0.00001?'-1':value.toFixed(3)));}
+function updateUnitCircle(angle){
+  const rad=Number(angle)*Math.PI/180, cos=Math.cos(rad), sin=Math.sin(rad), x=180+125*cos, y=180-125*sin;
+  $('#radiusLine').setAttribute('x2',x);$('#radiusLine').setAttribute('y2',y);$('#xProjection').setAttribute('x2',x);$('#yProjection').setAttribute('x1',x);$('#yProjection').setAttribute('x2',x);$('#yProjection').setAttribute('y2',y);$('#unitDot').setAttribute('cx',x);$('#unitDot').setAttribute('cy',y);
+  $('#angleReadout').textContent=`${angle}°`;$('#angleSvg').textContent=`${angle}°`;
+  $('#cosValue').textContent=tidy(cos);$('#sinValue').textContent=tidy(sin);$('#tanValue').textContent=Math.abs(cos)<0.00001?'ไม่กำหนด':tidy(sin/cos);
+}
+newRound();setupFilters();renderLibrary();renderQuestion();updateUnitCircle(0);
+</script>
+</body></html>
